@@ -6,6 +6,12 @@
   gap: unit(1);
 }
 
+.option {
+  display: flex;
+  align-items: center;
+  gap: unit(0.5);
+}
+
 .import {
   display: flex;
   flex-direction: row;

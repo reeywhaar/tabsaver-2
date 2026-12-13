@@ -3,7 +3,7 @@ import { SavedTabDescriptor, SavedWindowDescriptor } from '@app/types'
 
 import { Spacer } from '../Spacer/Spacer'
 import { Icon } from '../Icon/Icon'
-import { useDataUpdate, useSessions } from '../DataProvider'
+import { useDataUpdate, useSessions, useSettings } from '../DataProvider'
 import { useClickHandler } from '@app/hooks/useClickHandler'
 
 import tabClasses from '../Tab/Tab.module.scss'
@@ -34,6 +34,7 @@ export const StoredTab: FunctionComponent<StoredTabProps> = ({ tab }) => {
   const rootRef = useRef<HTMLDivElement>(null)
   const { tabs } = useSessions()
   const { updateStoredSessions } = useDataUpdate()
+  const { showTabUrls } = useSettings()
   const [dragover, setDragover] = useState<null | 'top' | 'bottom'>()
   const push = usePush()
   const withErrorHandling = useWithErrorHandling()
@@ -198,7 +199,8 @@ export const StoredTab: FunctionComponent<StoredTabProps> = ({ tab }) => {
     if (tab.title) {
       parts.push({ key: 'title', node: <span>{tab.title}</span> })
     }
-    if (tab.url && !excludedURLS.includes(tab.url)) {
+    // Without a title the url is all there is to tell the tab by
+    if ((showTabUrls || !tab.title) && tab.url && !excludedURLS.includes(tab.url)) {
       parts.push({ key: 'url', node: <span className={tabClasses.tab_url}>{tab.url}</span> })
     }
     if (!parts.length) {

@@ -1,6 +1,6 @@
 import { TabDescriptor, WindowDescriptor } from '@app/types'
 import React, { FunctionComponent, MouseEventHandler, ReactNode, useEffect, useMemo, useRef, useState } from 'react'
-import { useBrowser, useDataUpdate, useStoredSessions } from '../DataProvider'
+import { useBrowser, useDataUpdate, useSettings, useStoredSessions } from '../DataProvider'
 import { DRAGGABLE_SAVED_TAB_MIME, DRAGGABLE_TAB_MIME } from '@app/constants'
 import { DragTabData, extractTabData, hasTabData } from '@app/utils/tabData'
 import classNames from 'classnames'
@@ -26,6 +26,7 @@ export const Tab: FunctionComponent<{ tab: TabDescriptor; window?: WindowDescrip
   const [dragover, setDragover] = useState<null | 'top' | 'bottom'>()
   const { tabs: storedTabs } = useStoredSessions()
   const { updateStoredSessions } = useDataUpdate()
+  const { showTabUrls } = useSettings()
   const discardable = useMemo(() => {
     if (tab.discarded) return false
     if (tab.url.startsWith('about:')) return false
@@ -191,7 +192,8 @@ export const Tab: FunctionComponent<{ tab: TabDescriptor; window?: WindowDescrip
     if (tab.title) {
       parts.push({ key: 'title', node: <span>{tab.title}</span> })
     }
-    if (tab.url && !excludedURLS.includes(tab.url)) {
+    // Without a title the url is all there is to tell the tab by
+    if ((showTabUrls || !tab.title) && tab.url && !excludedURLS.includes(tab.url)) {
       parts.push({ key: 'url', node: <span className={classes.tab_url}>{tab.url}</span> })
     }
     if (!parts.length) {

@@ -3,6 +3,7 @@ import { OutgoingMessageDescriptor, SavedSessionsDescriptor, SessionsDescriptor 
 import { sendRuntimeMessage } from '@app/utils/sendRuntimeMessage'
 import { useEvent } from '@app/hooks/useEvent'
 import { assertNeverSilent } from '@app/utils/assertNever'
+import { DEFAULT_SETTINGS, readSettings, Settings, SETTINGS_STORAGE_KEY } from '@app/settings'
 
 export type Data = {
   sessions: SessionsDescriptor
@@ -12,7 +13,10 @@ export type Data = {
 
 type DataUpdateContext = {
   updateStoredSessions: (updater: (data: SavedSessionsDescriptor) => SavedSessionsDescriptor) => void
+  updateSettings: (changes: Partial<Settings>) => void
 }
+
+const SettingsContext = createContext<Settings>(DEFAULT_SETTINGS)
 
 const DataContext = createContext<Data>({
   sessions: {
@@ -28,6 +32,7 @@ const DataContext = createContext<Data>({
 
 const DataUpdateProviderContext = createContext<DataUpdateContext>({
   updateStoredSessions: () => {},
+  updateSettings: () => {},
 })
 
 export const DataProvider: FunctionComponent<PropsWithChildren<{ br: typeof browser }>> = ({ br, children }) => {
@@ -54,12 +59,41 @@ export const DataProvider: FunctionComponent<PropsWithChildren<{ br: typeof brow
     })
   })
 
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
+
+  const updateSettings = useEvent<DataUpdateContext['updateSettings']>(changes => {
+    const next = { ...settings, ...changes }
+    setSettings(next)
+    br.storage.sync.set({ [SETTINGS_STORAGE_KEY]: next }).catch(e => console.error('[tabsaver] Cannot save settings', e))
+  })
+
   const updateContext = useMemo<DataUpdateContext>(
     () => ({
       updateStoredSessions,
+      updateSettings,
     }),
-    [updateStoredSessions]
+    [updateStoredSessions, updateSettings]
   )
+
+  // Other pages change settings too, like the options page while the panel is open
+  useEffect(() => {
+    let current = true
+    br.storage.sync
+      .get(SETTINGS_STORAGE_KEY)
+      .then(stored => current && setSettings(readSettings(stored[SETTINGS_STORAGE_KEY])))
+      .catch(e => console.error('[tabsaver] Cannot read settings', e))
+
+    const handler = (changes: Record<string, browser.storage.StorageChange>, area: string) => {
+      if (area !== 'sync' || !(SETTINGS_STORAGE_KEY in changes)) return
+      setSettings(readSettings(changes[SETTINGS_STORAGE_KEY].newValue))
+    }
+    br.storage.onChanged.addListener(handler)
+
+    return () => {
+      current = false
+      br.storage.onChanged.removeListener(handler)
+    }
+  }, [br])
 
   useEffect(() => {
     const handler = (message: OutgoingMessageDescriptor) => {
@@ -90,7 +124,9 @@ export const DataProvider: FunctionComponent<PropsWithChildren<{ br: typeof brow
 
   return (
     <DataContext.Provider value={data}>
-      <DataUpdateProviderContext.Provider value={updateContext}>{children}</DataUpdateProviderContext.Provider>
+      <SettingsContext.Provider value={settings}>
+        <DataUpdateProviderContext.Provider value={updateContext}>{children}</DataUpdateProviderContext.Provider>
+      </SettingsContext.Provider>
     </DataContext.Provider>
   )
 }
@@ -105,6 +141,10 @@ export const useStoredSessions = () => {
 
 export const useDataUpdate = () => {
   return useContext(DataUpdateProviderContext)
+}
+
+export const useSettings = () => {
+  return useContext(SettingsContext)
 }
 
 export const useBrowser = () => {

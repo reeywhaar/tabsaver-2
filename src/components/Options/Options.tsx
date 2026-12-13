@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useRef } from 'react'
 
 import { IS_PRODUCTION } from '@app/constants'
-import { useBrowser, useDataUpdate, useStoredSessions } from '../DataProvider'
+import { useBrowser, useDataUpdate, useSettings, useStoredSessions } from '../DataProvider'
 import { Diagnostics } from '@app/components/Diagnostics/Diagnostics'
 import { useNotification } from '@app/components/Notifications/NotificationsContext'
 import { useEvent } from '@app/hooks/useEvent'
@@ -17,7 +17,8 @@ import classes from './Options.module.scss'
 export const Options: FunctionComponent = () => {
   const browser = useBrowser()
   const data = useStoredSessions()
-  const { updateStoredSessions } = useDataUpdate()
+  const { updateStoredSessions, updateSettings } = useDataUpdate()
+  const settings = useSettings()
 
   const importFileInputRef = useRef<HTMLInputElement>(null)
 
@@ -73,6 +74,11 @@ export const Options: FunctionComponent = () => {
 
   return (
     <div className={classes.content}>
+      <h1>Tabs</h1>
+      <label className={classes.option}>
+        <input checked={settings.showTabUrls} onChange={e => updateSettings({ showTabUrls: e.currentTarget.checked })} type="checkbox" />
+        Show URLs in tabs
+      </label>
       <h1>Import and Export</h1>
       <div className={classes.import}>
         <button className={button.button} onClick={handleImport}>
