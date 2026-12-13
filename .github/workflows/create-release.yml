@@ -38,8 +38,8 @@ jobs:
       - name: 'web-ext sign'
         run: npx web-ext sign --source-dir ext --channel listed --amo-metadata amo_metadata.json
         env:
-          WEB_EXT_API_KEY: ${{ secrets.FIREFOX_API_KEY }}
-          WEB_EXT_API_SECRET: ${{ secrets.FIREFOX_API_SECRET }}
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
 
       - name: 'Create Release'
         uses: softprops/action-gh-release@v3
