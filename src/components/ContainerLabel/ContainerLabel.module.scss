@@ -5,6 +5,14 @@
   padding: rpx(2) rpx(5);
   font-size: 70%;
 
+  // One line: the tab's title gives way first, and a long name is cut short
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  max-width: 76px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
   background-color: transparent;
   background-color: var(--bg-color);
   color: var(--text-color);
