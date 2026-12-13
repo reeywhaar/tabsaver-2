@@ -32,36 +32,19 @@ jobs:
       - name: 'Compile'
         run: npm run compile:prod
 
-      - name: 'web-ext build'
-        id: web-ext-build
-        uses: kewisch/action-web-ext@84a13bb9e1b6108c43788ba091c41ca1dba6ad45 # v2.0
-        with:
-          cmd: build
-          source: ext
-
       - name: 'web-ext lint'
-        uses: kewisch/action-web-ext@84a13bb9e1b6108c43788ba091c41ca1dba6ad45 # v2.0
-        with:
-          cmd: lint
-          source: ext
-          channel: listed
+        run: npm run webext:lint
 
       - name: 'web-ext sign'
-        id: web-ext-sign
-        uses: kewisch/action-web-ext@84a13bb9e1b6108c43788ba091c41ca1dba6ad45 # v2.0
-        with:
-          cmd: sign
-          source: ${{ steps.web-ext-build.outputs.target }}
-          channel: listed
-          metaDataFile: amo_metadata.json
-          license: BSD-3-Clause
-          licenseFile: LICENSE
-          apiKey: ${{ secrets.FIREFOX_API_KEY }}
-          apiSecret: ${{ secrets.FIREFOX_API_SECRET }}
+        run: npx web-ext sign --source-dir ext --channel listed --amo-metadata amo_metadata.json
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.FIREFOX_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.FIREFOX_API_SECRET }}
 
       - name: 'Create Release'
         uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          files: ${{ steps.web-ext-sign.outputs.target || steps.web-ext-build.outputs.target }}
+          files: web-ext-artifacts/*.xpi
+          fail_on_unmatched_files: true
