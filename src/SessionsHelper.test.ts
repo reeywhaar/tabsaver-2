@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest'
 import { SessionsHelper } from './SessionsHelper'
 import { SavedSessionsDescriptor } from './types'
 

@@ -1,3 +1,4 @@
+import { describe, expect, it, vi } from 'vitest'
 import { ComputedValue } from './ComputedValue'
 import { ReactiveValue } from './ReactiveValue'
 
@@ -14,7 +15,7 @@ describe('ComputedValue', () => {
   it('Call listener on value changed', () => {
     const r1 = new ReactiveValue({ first: 1, second: 'a' })
     const c = new ComputedValue([r1], r1 => r1.second)
-    const listener = jest.fn()
+    const listener = vi.fn()
     c.listen(listener)
     expect(c.value).toBe('a')
 
@@ -25,7 +26,7 @@ describe('ComputedValue', () => {
   it('Skips update if value unchanged', () => {
     const r1 = new ReactiveValue({ first: 1, second: 'a' })
     const c = new ComputedValue([r1], r1 => r1.second)
-    const listener = jest.fn()
+    const listener = vi.fn()
     c.listen(listener)
     expect(c.value).toBe('a')
 

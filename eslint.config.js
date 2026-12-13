@@ -203,14 +203,5 @@ module.exports = defineConfig([
       '@typescript-eslint/no-empty-function': 0,
       'max-nested-callbacks': 0,
     },
-    languageOptions: {
-      globals: {
-        // jest related
-        describe: true,
-        expect: true,
-        jest: true,
-        it: true,
-      },
-    },
   },
 ])

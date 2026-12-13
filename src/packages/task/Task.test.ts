@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest'
 import { sleep } from '@app/utils/sleep'
 
 import { Task } from './Task'

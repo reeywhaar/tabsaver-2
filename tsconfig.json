@@ -20,7 +20,6 @@
     "moduleResolution": "bundler",
     "types": [
       "firefox-webext-browser",
-      "jest",
       "node"
     ],
     "paths": {

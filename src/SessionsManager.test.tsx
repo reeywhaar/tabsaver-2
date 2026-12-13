@@ -1,3 +1,4 @@
+import { beforeEach, describe, expect, it } from 'vitest'
 import { SessionsManager } from './SessionsManager'
 import { SessionsDescriptor, TabDescriptor } from './types'
 import { serialize } from './utils/serialize'
