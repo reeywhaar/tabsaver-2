@@ -53,7 +53,7 @@ export const ContainerLabel: FunctionComponent<{ id?: string }> = ({ id }) => {
   if (!cntData) return null
 
   return (
-    <div className={classes.cnt} title={cntData.name} style={{ '--bg-color': cntData.colorCode, '--text-color': textColor } as CSSProperties}>
+    <div className={classes.cnt} style={{ '--bg-color': cntData.colorCode, '--text-color': textColor } as CSSProperties} title={cntData.name}>
       {cntData.name}
     </div>
   )

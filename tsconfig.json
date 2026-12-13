@@ -17,11 +17,15 @@
     "skipLibCheck": true,
     "incremental": true,
     "alwaysStrict": true,
-    "baseUrl": "./src",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "types": [
+      "firefox-webext-browser",
+      "jest",
+      "node"
+    ],
     "paths": {
       "@app/*": [
-        "./*"
+        "./src/*"
       ]
     }
   },

@@ -54,15 +54,13 @@ const Diagnostics: FunctionComponent = () => {
     }))
 
     const tabs = windows.flatMap(w =>
-      new Array(5 + Math.floor(Math.random() * 20)).fill(null).map(
-        (_, i): SavedTabDescriptor => ({
-          id: `${w.session_id}:${i}`,
-          index: i,
-          session_id: w.session_id,
-          url: urls[Math.floor(Math.random() * urls.length)],
-          title: '',
-        })
-      )
+      new Array(5 + Math.floor(Math.random() * 20)).fill(null).map((_, i): SavedTabDescriptor => ({
+        id: `${w.session_id}:${i}`,
+        index: i,
+        session_id: w.session_id,
+        url: urls[Math.floor(Math.random() * urls.length)],
+        title: '',
+      }))
     )
 
     updateStoredSessions(_data => ({

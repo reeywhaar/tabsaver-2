@@ -1,7 +1,7 @@
 /**
  * List of modules from node_modules that should be transpiled
  */
-const EXCLUDES_LIST = []
+const EXCLUDES_LIST = ['uuid', '@badrap/valita']
 
 module.exports = {
   roots: ['<rootDir>/src/'],
