@@ -53,13 +53,20 @@ Yes, look at **View -> Sidebar -> TabSaver**
 
 First install dependencies: `npm install`.
 
-Second compile js with webpack `npm run compile:prod`
+Second compile js with Vite `npm run compile:prod`
 
 Then, If you want to build artifact: `./node_modules/.bin/web-ext build -s ext`. _this will create zip archive in ./web-ext-artifacts_
 
 And If you want to run extension in dev mode: `./node_modules/.bin/web-ext run -s ext`
 
 # CHANGELOG
+
+## `v.1.0.0`
+
+- Updated dependencies
+- Added option to show urls in tabs
+- Long container names are cut short to keep the label on one line
+- Switched build to Vite
 
 ## `v.0.0.13`
 
