@@ -23,6 +23,9 @@ jobs:
       - name: 'NPM Install'
         run: npm ci
 
+      - name: 'Typecheck'
+        run: npm run tscheck
+
       - name: 'Run tests'
         run: npm test
 

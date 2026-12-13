@@ -18,8 +18,8 @@ module.exports = defineConfig([
   {
     settings: {
       'import/resolver': {
-        webpack: {
-          config: __dirname + '/webpack.config.js',
+        typescript: {
+          project: __dirname + '/tsconfig.json',
         },
       },
     },
