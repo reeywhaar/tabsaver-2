@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Runs a command with the variables from an env file exported, skipping a missing file:
+#   scripts/withenv .env web-ext run -s ext
+set -euo pipefail
+
+if [ $# -lt 2 ]; then
+  echo "usage: $0 <env-file> <command> [args...]" >&2
+  exit 2
+fi
+
+env_file=$1
+shift
+
+if [ -f "$env_file" ]; then
+  # a bare name would be looked up in PATH by `.`
+  case $env_file in
+    */*) ;;
+    *) env_file=./$env_file ;;
+  esac
+  set -a
+  # shellcheck source=/dev/null
+  . "$env_file"
+  set +a
+fi
+
+exec "$@"

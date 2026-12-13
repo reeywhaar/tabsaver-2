@@ -13,9 +13,9 @@
     "watch": "vite build --mode development --watch",
     "compile:prod": "vite build",
     "build": "npm run compile:prod && web-ext build -s ext --overwrite-dest",
-    "sign": "source .env && web-ext sign -s ext --api-key ${APIKEY} --api-secret ${APISECRET}",
-    "run": "source .env && ./node_modules/.bin/web-ext run -s ext --firefox-profile $WEB_EXT_FIREFOX_PROFILE",
-    "run:nightly": "source .env && ./node_modules/.bin/web-ext run -f nightly -s ext --firefox-profile $WEB_EXT_FIREFOX_PROFILE",
+    "sign": "npm run compile:prod && scripts/withenv .env web-ext sign -s ext --channel listed --amo-metadata amo_metadata.json",
+    "run": "scripts/withenv .env web-ext run -s ext",
+    "run:nightly": "scripts/withenv .env web-ext run -f nightly -s ext",
     "test_data": "node make-test-data.js > private/test-data.json"
   },
   "repository": {
